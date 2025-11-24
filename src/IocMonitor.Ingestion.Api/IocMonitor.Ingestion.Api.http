@@ -1,0 +1,206 @@
+@IocMonitor.Ingestion.Api_HostAddress = http://localhost:5247
+
+# Variables para reutilizar
+@deviceId = DEVICE_001
+@currentTimestamp = {{$datetime iso8601}}
+@customIdempotencyKey = TEST-IDEM-KEY-123
+
+###
+
+# 1. Teste básico de ingestão de telemetria
+POST {{IocMonitor.Ingestion.Api_HostAddress}}/api/telemetry-ingestion/receive
+Content-Type: application/json
+
+{
+    "deviceId": "{{deviceId}}",
+    "metrics": {
+        "temperature": 23.5,
+        "humidity": 65.2,
+        "pressure": 1013.25,
+        "batteryLevel": 87
+    },
+    "timestamp": "{{currentTimestamp}}",
+    "location": "Sala Server - Rack A1"
+}
+
+###
+
+# 2. Teste com chave de idempotência customizada
+POST {{IocMonitor.Ingestion.Api_HostAddress}}/api/telemetry-ingestion/receive
+Content-Type: application/json
+Idempotency-Key: {{customIdempotencyKey}}
+
+{
+    "deviceId": "{{deviceId}}",
+    "metrics": {
+        "temperature": 25.0,
+        "humidity": 70.0,
+        "pressure": 1015.0,
+        "batteryLevel": 85
+    },
+    "timestamp": "2024-11-12T10:30:00.000Z",
+    "location": "Data Center - Floor 2",
+    "correlationId": "CORR-12345-TEST"
+}
+
+###
+
+# 3. Teste de duplicação - mesmo payload da requisição anterior
+POST {{IocMonitor.Ingestion.Api_HostAddress}}/api/telemetry-ingestion/receive
+Content-Type: application/json
+Idempotency-Key: {{customIdempotencyKey}}
+
+{
+    "deviceId": "{{deviceId}}",
+    "metrics": {
+        "temperature": 25.0,
+        "humidity": 70.0,
+        "pressure": 1015.0,
+        "batteryLevel": 85
+    },
+    "timestamp": "2024-11-12T10:30:00.000Z",
+    "location": "Data Center - Floor 2",
+    "correlationId": "CORR-12345-TEST"
+}
+
+###
+
+# 4. Múltiplos dispositivos IoT
+POST {{IocMonitor.Ingestion.Api_HostAddress}}/api/telemetry-ingestion/receive
+Content-Type: application/json
+
+{
+    "deviceId": "SENSOR_TEMP_001",
+    "metrics": {
+        "temperature": 28.3,
+        "status": "ACTIVE"
+    },
+    "timestamp": "{{$datetime iso8601}}",
+    "location": "Warehouse Zone A"
+}
+
+###
+
+POST {{IocMonitor.Ingestion.Api_HostAddress}}/api/telemetry-ingestion/receive
+Content-Type: application/json
+
+{
+    "deviceId": "SENSOR_HUMID_002", 
+    "metrics": {
+        "humidity": 45.8,
+        "dewPoint": 12.5,
+        "status": "ACTIVE"
+    },
+    "timestamp": "{{$datetime iso8601}}",
+    "location": "Greenhouse Section B"
+}
+
+###
+
+# 5. Dispositivo com múltiplas métricas complexas
+POST {{IocMonitor.Ingestion.Api_HostAddress}}/api/telemetry-ingestion/receive
+Content-Type: application/json
+
+{
+    "deviceId": "INDUSTRIAL_MONITOR_X1",
+    "metrics": {
+        "temperature": 45.2,
+        "vibration": 0.002,
+        "rpm": 1850,
+        "powerConsumption": 250.7,
+        "efficiency": 94.5,
+        "operatingHours": 15420,
+        "maintenanceRequired": false,
+        "alerts": ["HIGH_TEMP_WARNING"]
+    },
+    "timestamp": "{{$datetime iso8601}}",
+    "location": "Production Line 3",
+    "correlationId": "PROD-LINE-3-{{$randomInt 1000 9999}}"
+}
+
+###
+
+# 6. Teste de timestamp fixo para idempotência automática
+POST {{IocMonitor.Ingestion.Api_HostAddress}}/api/telemetry-ingestion/receive
+Content-Type: application/json
+
+{
+    "deviceId": "DEVICE_FIXED_TIME",
+    "metrics": {
+        "temperature": 22.1,
+        "humidity": 55.0
+    },
+    "timestamp": "2024-11-12T15:00:00.000Z",
+    "location": "Test Lab"
+}
+
+###
+
+# 7. Duplicação da requisição anterior (mesmo timestamp)
+POST {{IocMonitor.Ingestion.Api_HostAddress}}/api/telemetry-ingestion/receive
+Content-Type: application/json
+
+{
+    "deviceId": "DEVICE_FIXED_TIME",
+    "metrics": {
+        "temperature": 22.1,
+        "humidity": 55.0
+    },
+    "timestamp": "2024-11-12T15:00:00.000Z",
+    "location": "Test Lab"
+}
+
+###
+
+# 8. Teste com dados inválidos (para verificar error handling)
+POST {{IocMonitor.Ingestion.Api_HostAddress}}/api/telemetry-ingestion/receive
+Content-Type: application/json
+
+{
+    "deviceId": "",
+    "metrics": null,
+    "timestamp": "invalid-date"
+}
+
+###
+
+# 9. Teste de carga - múltiplas requisições do mesmo device
+POST {{IocMonitor.Ingestion.Api_HostAddress}}/api/telemetry-ingestion/receive
+Content-Type: application/json
+
+{
+    "deviceId": "STRESS_TEST_DEVICE",
+    "metrics": {
+        "sequence": 1,
+        "value": {{$randomInt 1 100}}
+    },
+    "timestamp": "{{$datetime iso8601}}"
+}
+
+###
+
+POST {{IocMonitor.Ingestion.Api_HostAddress}}/api/telemetry-ingestion/receive
+Content-Type: application/json
+
+{
+    "deviceId": "STRESS_TEST_DEVICE", 
+    "metrics": {
+        "sequence": 2,
+        "value": {{$randomInt 1 100}}
+    },
+    "timestamp": "{{$datetime iso8601}}"
+}
+
+###
+
+# 10. Health check
+GET {{IocMonitor.Ingestion.Api_HostAddress}}/health
+Accept: application/json
+
+###
+
+# 11. OpenAPI documentation (se habilitado)
+GET {{IocMonitor.Ingestion.Api_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###

@@ -1,0 +1,21 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="MediatR" Version="12.4.1" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.8.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\IocMonitor.Domain\IocMonitor.Domain.csproj" />
+    <ProjectReference Include="..\IocMonitor.Application\IocMonitor.Application.csproj" />
+    <ProjectReference Include="..\IocMonitor.Infrastructure\IocMonitor.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>

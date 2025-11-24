@@ -1,0 +1,31 @@
+---
+config:
+  layout: dagre
+---
+flowchart TB
+ subgraph Ingestao["Ingestao"]
+        B["API Ingestao"]
+        A["Device"]
+  end
+ subgraph Mensageria["Mensageria"]
+        C["Telemetry Queue"]
+  end
+ subgraph Processamento["Processamento"]
+        D["Worker Processor"]
+  end
+ subgraph Persistencia["Persistencia"]
+        E["Cassandra"]
+        F["SQL Server"]
+  end
+ subgraph Logica["Logica"]
+        H["Rules"]
+  end
+ subgraph Consulta["Consulta"]
+        G["API Read-Only"]
+  end
+    A --> B & G
+    B --> C
+    C --> D
+    D --> H & E & F
+    H --> D
+    G --> F & E & H

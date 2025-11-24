@@ -1,0 +1,72 @@
+version: '3.8'
+
+services:
+  ingestion-api:
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_LOGGING__LOGLEVEL__DEFAULT=Debug
+      - ConnectionStrings__SqlServer=Server=sqlserver,1433;Database=IocMonitorDb;User Id=sa;Password=IocMonitor@2024;TrustServerCertificate=True;
+      - ConnectionStrings__Cassandra=cassandra
+      - Database__Cassandra__ContactPoints__0=cassandra
+      - Database__Cassandra__Port=9042
+      - Database__Cassandra__Keyspace=iocmonitor
+      - Database__Cassandra__LocalDatacenter=dc1
+      - RabbitMQ__Host=rabbitmq
+      - RabbitMQ__Port=5672
+      - RabbitMQ__Username=admin
+      - RabbitMQ__Password=admin123
+    volumes:
+      - ./logs/ingestion-api:/app/logs
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.ingestion-api.rule=PathPrefix(`/api/ingestion`)"
+
+  metrics-api:
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_LOGGING__LOGLEVEL__DEFAULT=Debug
+      - ConnectionStrings__SqlServer=Server=sqlserver,1433;Database=IocMonitorDb;User Id=sa;Password=IocMonitor@2024;TrustServerCertificate=True;
+      - ConnectionStrings__Cassandra=cassandra
+      - Database__Cassandra__ContactPoints__0=cassandra
+      - Database__Cassandra__Port=9042
+      - Database__Cassandra__Keyspace=iocmonitor
+      - Database__Cassandra__LocalDatacenter=dc1
+      - RabbitMQ__Host=rabbitmq
+      - RabbitMQ__Port=5672
+      - RabbitMQ__Username=admin
+      - RabbitMQ__Password=admin123
+    volumes:
+      - ./logs/metrics-api:/app/logs
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.metrics-api.rule=PathPrefix(`/api/metrics`)"
+
+  ingestion-processor:
+    environment:
+      - DOTNET_ENVIRONMENT=Development
+      - LOGGING__LOGLEVEL__DEFAULT=Debug
+      - ConnectionStrings__SqlServer=Server=sqlserver,1433;Database=IocMonitorDb;User Id=sa;Password=IocMonitor@2024;TrustServerCertificate=True;
+      - ConnectionStrings__Cassandra=cassandra
+      - Database__Cassandra__ContactPoints__0=cassandra
+      - Database__Cassandra__Port=9042
+      - Database__Cassandra__Keyspace=iocmonitor
+      - Database__Cassandra__LocalDatacenter=dc1
+      - RabbitMQ__Host=rabbitmq
+      - RabbitMQ__Port=5672
+      - RabbitMQ__Username=admin
+      - RabbitMQ__Password=admin123
+    volumes:
+      - ./logs/processor:/app/logs
+
+  sqlserver:
+    environment:
+      - MSSQL_AGENT_ENABLED=true
+    volumes:
+      - ./scripts/sql:/docker-entrypoint-initdb.d
+
+  rabbitmq:
+    environment:
+      - RABBITMQ_DEFAULT_VHOST=/
+      - RABBITMQ_LOGS=/var/log/rabbitmq/rabbit.log
+    volumes:
+      - ./logs/rabbitmq:/var/log/rabbitmq

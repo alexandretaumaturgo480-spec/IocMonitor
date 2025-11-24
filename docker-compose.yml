@@ -1,0 +1,147 @@
+version: '3.8'
+
+services:
+  # SQL Server
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: iocmonitor-sqlserver
+    environment:
+      - ACCEPT_EULA=Y
+      - SA_PASSWORD=IocMonitor@2024
+      - MSSQL_PID=Express
+    ports:
+      - "1433:1433"
+    volumes:
+      - sqlserver_data:/var/opt/mssql
+    networks:
+      - iocmonitor-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P IocMonitor@2024 -C -Q 'SELECT 1' || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  # RabbitMQ
+  rabbitmq:
+    image: rabbitmq:3.13-management
+    container_name: iocmonitor-rabbitmq
+    environment:
+      - RABBITMQ_DEFAULT_USER=admin
+      - RABBITMQ_DEFAULT_PASS=admin123
+    ports:
+      - "5672:5672"    # AMQP port
+      - "15672:15672"  # Management UI
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    networks:
+      - iocmonitor-network
+    restart: unless-stopped
+
+  # Cassandra
+  cassandra:
+    image: cassandra:4.1
+    container_name: iocmonitor-cassandra
+    environment:
+      - CASSANDRA_CLUSTER_NAME=IocMonitorCluster
+      - CASSANDRA_DC=dc1
+      - CASSANDRA_RACK=rack1
+      - CASSANDRA_ENDPOINT_SNITCH=GossipingPropertyFileSnitch
+      - HEAP_NEWSIZE=128M
+      - MAX_HEAP_SIZE=1024M
+    ports:
+      - "9042:9042"    # CQL port
+      - "9160:9160"    # Thrift port
+    volumes:
+      - cassandra_data:/var/lib/cassandra
+      - ./scripts/cassandra:/docker-entrypoint-initdb.d
+    networks:
+      - iocmonitor-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "cqlsh -e 'describe cluster'"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+
+  # IoC Monitor Ingestion API
+  ingestion-api:
+    build:
+      context: .
+      dockerfile: src/IocMonitor.Ingestion.Api/Dockerfile
+    container_name: iocmonitor-ingestion-api
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://+:80
+      - Database__SqlServer__ConnectionString=Server=sqlserver,1433;Database=IocMonitorDb;User Id=sa;Password=IocMonitor@2024;TrustServerCertificate=true;MultipleActiveResultSets=true
+      - RabbitMQ__ConnectionString=amqp://admin:admin123@rabbitmq:5672
+    ports:
+      - "5001:80"
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_started
+    networks:
+      - iocmonitor-network
+    restart: unless-stopped
+
+  # IoC Monitor Metrics API
+  metrics-api:
+    build:
+      context: .
+      dockerfile: src/IocMonitor.Metrics.Api/Dockerfile
+    container_name: iocmonitor-metrics-api
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://+:80
+      - Database__SqlServer__ConnectionString=Server=sqlserver,1433;Database=IocMonitorDb;User Id=sa;Password=IocMonitor@2024;TrustServerCertificate=true;MultipleActiveResultSets=true
+      - Cassandra__ContactPoints__0=cassandra
+      - Cassandra__Port=9042
+    ports:
+      - "5002:80"
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+      cassandra:
+        condition: service_healthy
+    networks:
+      - iocmonitor-network
+    restart: unless-stopped
+
+  # IoC Monitor Ingestion Processor
+  ingestion-processor:
+    build:
+      context: .
+      dockerfile: src/IocMonitor.Ingestion.Processor/Dockerfile
+    container_name: iocmonitor-ingestion-processor
+    environment:
+      - DOTNET_ENVIRONMENT=Development
+      - Database__SqlServer__ConnectionString=Server=sqlserver,1433;Database=IocMonitorDb;User Id=sa;Password=IocMonitor@2024;TrustServerCertificate=true;MultipleActiveResultSets=true
+      - RabbitMQ__ConnectionString=amqp://admin:admin123@rabbitmq:5672
+      - Cassandra__ContactPoints__0=cassandra
+      - Cassandra__Port=9042
+      - Cassandra__LocalDatacenter=dc1
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_started
+      cassandra:
+        condition: service_healthy
+    networks:
+      - iocmonitor-network
+    restart: unless-stopped
+
+volumes:
+  sqlserver_data:
+    driver: local
+  rabbitmq_data:
+    driver: local
+  cassandra_data:
+    driver: local
+
+networks:
+  iocmonitor-network:
+    driver: bridge
