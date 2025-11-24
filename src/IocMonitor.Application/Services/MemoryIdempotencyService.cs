@@ -1,8 +1,7 @@
-using IocMonitor.Domain.Services;
 using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.Logging;
 
-namespace IocMonitor.Infrastructure.Services;
+namespace IocMonitor.Application.Services;
 
 public class MemoryIdempotencyService : IIdempotencyService
 {
@@ -73,6 +72,10 @@ public class MemoryIdempotencyService : IIdempotencyService
             
             if (_cache.TryGetValue(key, out IdempotencyCacheEntry? cacheEntry) && cacheEntry?.Result != null)
             {
+                if(cacheEntry == null)
+                {
+                    return Task.FromResult<T?>(null);
+                }
                 if (cacheEntry.Result is T result)
                 {
                     return Task.FromResult<T?>(result);

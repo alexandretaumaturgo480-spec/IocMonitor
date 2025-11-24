@@ -1,5 +1,6 @@
 using IocMonitor.Ingestion.Processor;
 using IocMonitor.Ingestion.Processor.Consumers;
+using IocMonitor.Ingestion.Processor.Workers;
 using IocMonitor.Infrastructure.MessageBroker;
 using IocMonitor.IoC.DependencyInjection;
 using IocMonitor.Application.Commands.PublishTelemetry;
@@ -64,6 +65,7 @@ builder.Services.AddMassTransit(x =>
 });
 
 builder.Services.AddHostedService<Worker>();
+builder.Services.AddHostedService<HistoricalAggregationWorker>();
 
 var host = builder.Build();
 host.Run();

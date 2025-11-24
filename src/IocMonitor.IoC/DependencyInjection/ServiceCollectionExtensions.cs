@@ -1,8 +1,7 @@
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Configuration;
 using IocMonitor.Infrastructure.MessageBroker;
-using IocMonitor.Infrastructure.Services;
-using IocMonitor.Domain.Services;
+using IocMonitor.Application.Services;
 using Microsoft.OpenApi.Models;
 using MediatR;
 using System.Reflection;

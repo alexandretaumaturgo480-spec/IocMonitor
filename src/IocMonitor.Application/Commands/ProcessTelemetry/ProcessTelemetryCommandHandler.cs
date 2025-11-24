@@ -1,5 +1,5 @@
 ﻿using IocMonitor.Domain.Base.Data;
-using IocMonitor.Domain.Services;
+using IocMonitor.Application.Services;
 using IocMonitor.Domain.Entities;
 using MediatR;
 using Microsoft.Extensions.DependencyInjection;

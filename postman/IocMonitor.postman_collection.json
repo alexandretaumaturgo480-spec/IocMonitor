@@ -137,11 +137,7 @@
 							"host": [
 								"{{ingestion_api_url}}"
 							],
-							"path": [
-								"api",
-								"telemetry",
-								"ingest"
-							]
+							"path": ["api", "telemetry-ingestion", "receive"]
 						}
 					},
 					"response": []
@@ -165,11 +161,7 @@
 							"host": [
 								"{{ingestion_api_url}}"
 							],
-							"path": [
-								"api",
-								"telemetry",
-								"ingest"
-							]
+							"path": ["api", "telemetry-ingestion", "receive"]
 						}
 					},
 					"response": []
@@ -193,11 +185,7 @@
 							"host": [
 								"{{ingestion_api_url}}"
 							],
-							"path": [
-								"api",
-								"telemetry",
-								"ingest"
-							]
+							"path": ["api", "telemetry-ingestion", "receive"]
 						}
 					},
 					"response": []
@@ -221,11 +209,7 @@
 							"host": [
 								"{{ingestion_api_url}}"
 							],
-							"path": [
-								"api",
-								"telemetry",
-								"ingest"
-							]
+							"path": ["api", "telemetry-ingestion", "receive"]
 						}
 					},
 					"response": []
@@ -249,11 +233,7 @@
 							"host": [
 								"{{ingestion_api_url}}"
 							],
-							"path": [
-								"api",
-								"telemetry",
-								"ingest"
-							]
+							"path": ["api", "telemetry-ingestion", "receive"]
 						}
 					},
 					"response": []
@@ -282,11 +262,7 @@
 							"host": [
 								"{{ingestion_api_url}}"
 							],
-							"path": [
-								"api",
-								"telemetry",
-								"ingest"
-							]
+							"path": ["api", "telemetry-ingestion", "receive"]
 						}
 					},
 					"response": []
@@ -310,11 +286,7 @@
 							"host": [
 								"{{ingestion_api_url}}"
 							],
-							"path": [
-								"api",
-								"telemetry",
-								"ingest"
-							]
+							"path": ["api", "telemetry-ingestion", "receive"]
 						}
 					},
 					"response": []
@@ -338,11 +310,7 @@
 							"host": [
 								"{{ingestion_api_url}}"
 							],
-							"path": [
-								"api",
-								"telemetry",
-								"ingest"
-							]
+							"path": ["api", "telemetry-ingestion", "receive"]
 						}
 					},
 					"response": []
@@ -366,11 +334,7 @@
 							"host": [
 								"{{ingestion_api_url}}"
 							],
-							"path": [
-								"api",
-								"telemetry",
-								"ingest"
-							]
+							"path": ["api", "telemetry-ingestion", "receive"]
 						}
 					},
 					"response": []
@@ -394,11 +358,7 @@
 							"host": [
 								"{{ingestion_api_url}}"
 							],
-							"path": [
-								"api",
-								"telemetry",
-								"ingest"
-							]
+							"path": ["api", "telemetry-ingestion", "receive"]
 						}
 					},
 					"response": []
@@ -422,11 +382,7 @@
 							"host": [
 								"{{ingestion_api_url}}"
 							],
-							"path": [
-								"api",
-								"telemetry",
-								"ingest"
-							]
+							"path": ["api", "telemetry-ingestion", "receive"]
 						}
 					},
 					"response": []
@@ -450,11 +406,7 @@
 							"host": [
 								"{{ingestion_api_url}}"
 							],
-							"path": [
-								"api",
-								"telemetry",
-								"ingest"
-							]
+							"path": ["api", "telemetry-ingestion", "receive"]
 						}
 					},
 					"response": []
@@ -478,11 +430,7 @@
 							"host": [
 								"{{ingestion_api_url}}"
 							],
-							"path": [
-								"api",
-								"telemetry",
-								"ingest"
-							]
+							"path": ["api", "telemetry-ingestion", "receive"]
 						}
 					},
 					"response": []
@@ -515,11 +463,7 @@
 							"host": [
 								"{{ingestion_api_url}}"
 							],
-							"path": [
-								"api",
-								"telemetry",
-								"ingest"
-							]
+							"path": ["api", "telemetry-ingestion", "receive"]
 						}
 					},
 					"response": []
@@ -548,11 +492,7 @@
 							"host": [
 								"{{ingestion_api_url}}"
 							],
-							"path": [
-								"api",
-								"telemetry",
-								"ingest"
-							]
+							"path": ["api", "telemetry-ingestion", "receive"]
 						}
 					},
 					"response": []
@@ -576,11 +516,7 @@
 							"host": [
 								"{{ingestion_api_url}}"
 							],
-							"path": [
-								"api",
-								"telemetry",
-								"ingest"
-							]
+							"path": ["api", "telemetry-ingestion", "receive"]
 						}
 					},
 					"response": []
@@ -604,11 +540,7 @@
 							"host": [
 								"{{ingestion_api_url}}"
 							],
-							"path": [
-								"api",
-								"telemetry",
-								"ingest"
-							]
+							"path": ["api", "telemetry-ingestion", "receive"]
 						}
 					},
 					"response": []
@@ -632,11 +564,7 @@
 							"host": [
 								"{{ingestion_api_url}}"
 							],
-							"path": [
-								"api",
-								"telemetry",
-								"ingest"
-							]
+							"path": ["api", "telemetry-ingestion", "receive"]
 						}
 					},
 					"response": []
@@ -665,11 +593,7 @@
 							"host": [
 								"{{ingestion_api_url}}"
 							],
-							"path": [
-								"api",
-								"telemetry",
-								"ingest"
-							]
+							"path": ["api", "telemetry-ingestion", "receive"]
 						}
 					},
 					"response": []
@@ -678,4 +602,5 @@
 		}
 	]
 }
+
 

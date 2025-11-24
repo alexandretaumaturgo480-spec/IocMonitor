@@ -1,4 +1,4 @@
-namespace IocMonitor.Domain.Services;
+namespace IocMonitor.Application.Services;
 
 public interface IIdempotencyService
 {

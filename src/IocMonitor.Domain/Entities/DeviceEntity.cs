@@ -1,6 +1,4 @@
-﻿using IocMonitor.Domain.Base.Domain;
-
-namespace IocMonitor.Domain.Entities;
+﻿namespace IocMonitor.Domain.Entities;
 
 public class DeviceEntity
 {
