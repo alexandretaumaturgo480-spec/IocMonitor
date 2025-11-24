@@ -83,8 +83,8 @@ docker-compose logs -f processor
 
 | Serviço | URL | Credenciais |
 |---------|-----|-------------|
-| Ingestion API | http://localhost:5000 | - |
-| Metrics API | http://localhost:5001 | - |
+| Ingestion API | http://localhost:5247 | - |
+| Metrics API | http://localhost:5209 | - |
 | RabbitMQ Management | http://localhost:15672 | admin / admin123 |
 | SQL Server | localhost:1433 | sa / IocMonitor@2024 |
 | Cassandra | localhost:9042 | - |
@@ -301,11 +301,3 @@ docker exec -it iocmonitor-cassandra nodetool status
 ## 📝 Licença
 
 MIT License
-
-## 👥 Contribuindo
-
-1. Fork o projeto
-2. Crie uma branch para sua feature (`git checkout -b feature/AmazingFeature`)
-3. Commit suas mudanças (`git commit -m 'Add some AmazingFeature'`)
-4. Push para a branch (`git push origin feature/AmazingFeature`)
-5. Abra um Pull Request

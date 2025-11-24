@@ -8,12 +8,12 @@
 	"variable": [
 		{
 			"key": "ingestion_api_url",
-			"value": "http://localhost:5000",
+			"value": "http://localhost:5247",
 			"type": "string"
 		},
 		{
 			"key": "metrics_api_url",
-			"value": "http://localhost:5001",
+			"value": "http://localhost:5209",
 			"type": "string"
 		},
 		{
@@ -133,7 +133,7 @@
 							"raw": "{\n  \"deviceId\": \"{{device_temp_01}}\",\n  \"timestamp\": \"{{$isoTimestamp}}\",\n  \"metric\": \"temperature\",\n  \"value\": 22.5,\n  \"unit\": \"celsius\",\n  \"metadata\": {\n    \"sensor_status\": \"operational\",\n    \"battery_level\": \"95%\"\n  }\n}"
 						},
 						"url": {
-							"raw": "{{ingestion_api_url}}/api/telemetry/ingest",
+							"raw": "{{ingestion_api_url}}/api/telemetry-ingestion/receive",
 							"host": [
 								"{{ingestion_api_url}}"
 							],
@@ -161,7 +161,7 @@
 							"raw": "{\n  \"deviceId\": \"{{device_temp_02}}\",\n  \"timestamp\": \"{{$isoTimestamp}}\",\n  \"metric\": \"temperature\",\n  \"value\": 25.0,\n  \"unit\": \"celsius\",\n  \"metadata\": {\n    \"sensor_status\": \"operational\",\n    \"battery_level\": \"90%\"\n  }\n}"
 						},
 						"url": {
-							"raw": "{{ingestion_api_url}}/api/telemetry/ingest",
+							"raw": "{{ingestion_api_url}}/api/telemetry-ingestion/receive",
 							"host": [
 								"{{ingestion_api_url}}"
 							],
@@ -189,7 +189,7 @@
 							"raw": "{\n  \"deviceId\": \"{{device_pressure_01}}\",\n  \"timestamp\": \"{{$isoTimestamp}}\",\n  \"metric\": \"pressure\",\n  \"value\": 500.0,\n  \"unit\": \"bar\",\n  \"metadata\": {\n    \"sensor_status\": \"operational\",\n    \"calibration_date\": \"2025-01-15\"\n  }\n}"
 						},
 						"url": {
-							"raw": "{{ingestion_api_url}}/api/telemetry/ingest",
+							"raw": "{{ingestion_api_url}}/api/telemetry-ingestion/receive",
 							"host": [
 								"{{ingestion_api_url}}"
 							],
@@ -217,7 +217,7 @@
 							"raw": "{\n  \"deviceId\": \"{{device_vibration_01}}\",\n  \"timestamp\": \"{{$isoTimestamp}}\",\n  \"metric\": \"vibration\",\n  \"value\": 2.5,\n  \"unit\": \"mm/s\",\n  \"metadata\": {\n    \"frequency\": \"50Hz\",\n    \"motor_rpm\": \"1450\"\n  }\n}"
 						},
 						"url": {
-							"raw": "{{ingestion_api_url}}/api/telemetry/ingest",
+							"raw": "{{ingestion_api_url}}/api/telemetry-ingestion/receive",
 							"host": [
 								"{{ingestion_api_url}}"
 							],
@@ -245,7 +245,7 @@
 							"raw": "{\n  \"deviceId\": \"{{device_energy_01}}\",\n  \"timestamp\": \"{{$isoTimestamp}}\",\n  \"metric\": \"power_consumption\",\n  \"value\": 15.0,\n  \"unit\": \"kW\",\n  \"metadata\": {\n    \"voltage\": \"380V\",\n    \"current\": \"22A\",\n    \"power_factor\": \"0.95\"\n  }\n}"
 						},
 						"url": {
-							"raw": "{{ingestion_api_url}}/api/telemetry/ingest",
+							"raw": "{{ingestion_api_url}}/api/telemetry-ingestion/receive",
 							"host": [
 								"{{ingestion_api_url}}"
 							],
@@ -278,7 +278,7 @@
 							"raw": "{\n  \"deviceId\": \"{{device_temp_01}}\",\n  \"timestamp\": \"{{$isoTimestamp}}\",\n  \"metric\": \"temperature\",\n  \"value\": 85.0,\n  \"unit\": \"celsius\",\n  \"metadata\": {\n    \"sensor_status\": \"warning\",\n    \"battery_level\": \"95%\",\n    \"reason\": \"High temperature detected\"\n  }\n}"
 						},
 						"url": {
-							"raw": "{{ingestion_api_url}}/api/telemetry/ingest",
+							"raw": "{{ingestion_api_url}}/api/telemetry-ingestion/receive",
 							"host": [
 								"{{ingestion_api_url}}"
 							],
@@ -306,7 +306,7 @@
 							"raw": "{\n  \"deviceId\": \"{{device_temp_03}}\",\n  \"timestamp\": \"{{$isoTimestamp}}\",\n  \"metric\": \"temperature\",\n  \"value\": -35.0,\n  \"unit\": \"celsius\",\n  \"metadata\": {\n    \"sensor_status\": \"warning\",\n    \"battery_level\": \"80%\",\n    \"reason\": \"Low temperature detected\"\n  }\n}"
 						},
 						"url": {
-							"raw": "{{ingestion_api_url}}/api/telemetry/ingest",
+							"raw": "{{ingestion_api_url}}/api/telemetry-ingestion/receive",
 							"host": [
 								"{{ingestion_api_url}}"
 							],
@@ -334,7 +334,7 @@
 							"raw": "{\n  \"deviceId\": \"{{device_pressure_01}}\",\n  \"timestamp\": \"{{$isoTimestamp}}\",\n  \"metric\": \"pressure\",\n  \"value\": 950.0,\n  \"unit\": \"bar\",\n  \"metadata\": {\n    \"sensor_status\": \"critical\",\n    \"calibration_date\": \"2025-01-15\",\n    \"reason\": \"Pressure approaching maximum threshold\"\n  }\n}"
 						},
 						"url": {
-							"raw": "{{ingestion_api_url}}/api/telemetry/ingest",
+							"raw": "{{ingestion_api_url}}/api/telemetry-ingestion/receive",
 							"host": [
 								"{{ingestion_api_url}}"
 							],
@@ -362,7 +362,7 @@
 							"raw": "{\n  \"deviceId\": \"{{device_pressure_02}}\",\n  \"timestamp\": \"{{$isoTimestamp}}\",\n  \"metric\": \"pressure\",\n  \"value\": 9.5,\n  \"unit\": \"bar\",\n  \"metadata\": {\n    \"sensor_status\": \"critical\",\n    \"calibration_date\": \"2025-01-15\",\n    \"reason\": \"Pressure approaching maximum threshold\"\n  }\n}"
 						},
 						"url": {
-							"raw": "{{ingestion_api_url}}/api/telemetry/ingest",
+							"raw": "{{ingestion_api_url}}/api/telemetry-ingestion/receive",
 							"host": [
 								"{{ingestion_api_url}}"
 							],
@@ -390,7 +390,7 @@
 							"raw": "{\n  \"deviceId\": \"{{device_vibration_01}}\",\n  \"timestamp\": \"{{$isoTimestamp}}\",\n  \"metric\": \"vibration\",\n  \"value\": 9.5,\n  \"unit\": \"mm/s\",\n  \"metadata\": {\n    \"frequency\": \"75Hz\",\n    \"motor_rpm\": \"1500\",\n    \"reason\": \"Abnormal vibration detected - possible bearing failure\"\n  }\n}"
 						},
 						"url": {
-							"raw": "{{ingestion_api_url}}/api/telemetry/ingest",
+							"raw": "{{ingestion_api_url}}/api/telemetry-ingestion/receive",
 							"host": [
 								"{{ingestion_api_url}}"
 							],
@@ -418,7 +418,7 @@
 							"raw": "{\n  \"deviceId\": \"{{device_vibration_02}}\",\n  \"timestamp\": \"{{$isoTimestamp}}\",\n  \"metric\": \"vibration\",\n  \"value\": 7.5,\n  \"unit\": \"mm/s\",\n  \"metadata\": {\n    \"frequency\": \"65Hz\",\n    \"motor_rpm\": \"1470\",\n    \"reason\": \"Elevated vibration levels\"\n  }\n}"
 						},
 						"url": {
-							"raw": "{{ingestion_api_url}}/api/telemetry/ingest",
+							"raw": "{{ingestion_api_url}}/api/telemetry-ingestion/receive",
 							"host": [
 								"{{ingestion_api_url}}"
 							],
@@ -446,7 +446,7 @@
 							"raw": "{\n  \"deviceId\": \"{{device_energy_01}}\",\n  \"timestamp\": \"{{$isoTimestamp}}\",\n  \"metric\": \"power_consumption\",\n  \"value\": 24.0,\n  \"unit\": \"kW\",\n  \"metadata\": {\n    \"voltage\": \"380V\",\n    \"current\": \"35A\",\n    \"power_factor\": \"0.92\",\n    \"reason\": \"Power consumption exceeding normal operational range\"\n  }\n}"
 						},
 						"url": {
-							"raw": "{{ingestion_api_url}}/api/telemetry/ingest",
+							"raw": "{{ingestion_api_url}}/api/telemetry-ingestion/receive",
 							"host": [
 								"{{ingestion_api_url}}"
 							],
@@ -474,7 +474,7 @@
 							"raw": "{\n  \"deviceId\": \"{{device_energy_02}}\",\n  \"timestamp\": \"{{$isoTimestamp}}\",\n  \"metric\": \"power_consumption\",\n  \"value\": 4.0,\n  \"unit\": \"kW\",\n  \"metadata\": {\n    \"voltage\": \"380V\",\n    \"current\": \"6A\",\n    \"power_factor\": \"0.88\",\n    \"reason\": \"Low power consumption - possible HVAC system issue\"\n  }\n}"
 						},
 						"url": {
-							"raw": "{{ingestion_api_url}}/api/telemetry/ingest",
+							"raw": "{{ingestion_api_url}}/api/telemetry-ingestion/receive",
 							"host": [
 								"{{ingestion_api_url}}"
 							],
@@ -511,7 +511,7 @@
 							"raw": "{\n  \"deviceId\": \"{{device_temp_01}}\",\n  \"timestamp\": \"2025-11-24T12:00:00Z\",\n  \"metric\": \"temperature\",\n  \"value\": 23.5,\n  \"unit\": \"celsius\",\n  \"metadata\": {\n    \"test\": \"idempotency\"\n  }\n}"
 						},
 						"url": {
-							"raw": "{{ingestion_api_url}}/api/telemetry/ingest",
+							"raw": "{{ingestion_api_url}}/api/telemetry-ingestion/receive",
 							"host": [
 								"{{ingestion_api_url}}"
 							],
@@ -544,7 +544,7 @@
 							"raw": "{\n  \"deviceId\": \"invalid-uuid\",\n  \"timestamp\": \"{{$isoTimestamp}}\",\n  \"metric\": \"temperature\",\n  \"value\": 25.0,\n  \"unit\": \"celsius\"\n}"
 						},
 						"url": {
-							"raw": "{{ingestion_api_url}}/api/telemetry/ingest",
+							"raw": "{{ingestion_api_url}}/api/telemetry-ingestion/receive",
 							"host": [
 								"{{ingestion_api_url}}"
 							],
@@ -572,7 +572,7 @@
 							"raw": "{\n  \"deviceId\": \"{{device_temp_01}}\",\n  \"timestamp\": \"{{$isoTimestamp}}\",\n  \"metric\": \"\",\n  \"value\": 25.0,\n  \"unit\": \"celsius\"\n}"
 						},
 						"url": {
-							"raw": "{{ingestion_api_url}}/api/telemetry/ingest",
+							"raw": "{{ingestion_api_url}}/api/telemetry-ingestion/receive",
 							"host": [
 								"{{ingestion_api_url}}"
 							],
@@ -600,7 +600,7 @@
 							"raw": "{\n  \"deviceId\": \"{{device_temp_01}}\",\n  \"timestamp\": \"2099-12-31T23:59:59Z\",\n  \"metric\": \"temperature\",\n  \"value\": 25.0,\n  \"unit\": \"celsius\"\n}"
 						},
 						"url": {
-							"raw": "{{ingestion_api_url}}/api/telemetry/ingest",
+							"raw": "{{ingestion_api_url}}/api/telemetry-ingestion/receive",
 							"host": [
 								"{{ingestion_api_url}}"
 							],
@@ -628,7 +628,7 @@
 							"raw": "{\n  \"deviceId\": \"{{device_temp_01}}\",\n  \"timestamp\": \"{{$isoTimestamp}}\",\n  \"metric\": \"this_is_a_very_long_metric_name_that_exceeds_the_maximum_allowed_length_of_one_hundred_characters_for_testing_purposes\",\n  \"value\": 25.0,\n  \"unit\": \"celsius\"\n}"
 						},
 						"url": {
-							"raw": "{{ingestion_api_url}}/api/telemetry/ingest",
+							"raw": "{{ingestion_api_url}}/api/telemetry-ingestion/receive",
 							"host": [
 								"{{ingestion_api_url}}"
 							],
@@ -661,7 +661,7 @@
 							"raw": "{\n  \"deviceId\": \"{{device_temp_01}}\",\n  \"timestamp\": \"{{$isoTimestamp}}\",\n  \"metric\": \"temperature\",\n  \"value\": {{$randomInt}},\n  \"unit\": \"celsius\",\n  \"metadata\": {\n    \"batch\": \"load_test\",\n    \"iteration\": \"{{$randomInt}}\"\n  }\n}"
 						},
 						"url": {
-							"raw": "{{ingestion_api_url}}/api/telemetry/ingest",
+							"raw": "{{ingestion_api_url}}/api/telemetry-ingestion/receive",
 							"host": [
 								"{{ingestion_api_url}}"
 							],
@@ -678,3 +678,4 @@
 		}
 	]
 }
+
