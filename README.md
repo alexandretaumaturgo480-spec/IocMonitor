@@ -130,7 +130,7 @@ Consulte `postman/TESTING_GUIDE.md` para detalhes completos.
 ### Ingestion API
 
 ```http
-POST /api/telemetry/ingest
+POST /api/telemetry-ingestion/receive
 Content-Type: application/json
 
 {
